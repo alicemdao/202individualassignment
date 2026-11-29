@@ -6,6 +6,11 @@ Requires Java 17+ and Maven.
 mvn clean package
 ```
 
+## Test
+```
+mvn test
+```
+
 ## Run
 ```
 java -jar target/analyzer.jar --file samples/events.txt --outdir results/
