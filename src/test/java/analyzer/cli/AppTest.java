@@ -25,6 +25,20 @@ class AppTest {
     }
 
     @Test
+    void optionWithoutValueFails() throws Exception {
+        Path input = Files.writeString(dir.resolve("events.txt"), "ts=1");
+        assertEquals(1, App.run(new String[] {"--file", input.toString(), "--outdir"}, err));
+        assertTrue(errBytes.toString().contains("missing value for --outdir"));
+    }
+
+    @Test
+    void unknownOptionFails() throws Exception {
+        Path input = Files.writeString(dir.resolve("events.txt"), "ts=1");
+        assertEquals(1, App.run(new String[] {"--file", input.toString(), "--bogus", "x"}, err));
+        assertTrue(errBytes.toString().contains("unknown option --bogus"));
+    }
+
+    @Test
     void nonexistentFileFails() {
         assertEquals(1, App.run(new String[] {"--file", dir.resolve("nope.txt").toString()}, err));
         assertTrue(errBytes.toString().contains("not found"));

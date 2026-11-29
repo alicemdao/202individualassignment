@@ -24,9 +24,18 @@ class KeyValueLineParserTest {
     }
 
     @Test
-    void skipsTokensWithoutEquals() {
-        Map<String, String> fields = parser.parse("ts=1 ###CORRUPTED LINE### !!!");
-        assertEquals(Map.of("ts", "1"), fields);
+    void corruptedLineGivesEmptyMap() {
+        assertTrue(parser.parse("ts=1 ###CORRUPTED LINE### !!!").isEmpty());
+    }
+
+    @Test
+    void unclosedQuoteGivesEmptyMap() {
+        assertTrue(parser.parse("ts=1 msg=\"broken sensor=temp reading=5").isEmpty());
+    }
+
+    @Test
+    void emptyValueGivesEmptyMap() {
+        assertTrue(parser.parse("ts=1 sensor= reading=5").isEmpty());
     }
 
     @Test

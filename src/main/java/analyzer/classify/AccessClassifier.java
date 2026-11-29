@@ -4,11 +4,8 @@ import analyzer.record.AccessRecord;
 import analyzer.record.Record;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
 
 public class AccessClassifier implements RecordClassifier {
-
-    private static final Set<String> RESULTS = Set.of("GRANTED", "DENIED");
 
     @Override
     public Optional<Record> classify(Map<String, String> fields) {
@@ -16,7 +13,8 @@ public class AccessClassifier implements RecordClassifier {
         String door = fields.get("door");
         String result = fields.get("result");
         String duration = fields.get("duration_ms");
-        if (user == null || door == null || duration == null || result == null || !RESULTS.contains(result)) {
+        boolean validResult = "GRANTED".equals(result) || "DENIED".equals(result);
+        if (user == null || door == null || duration == null || !validResult) {
             return Optional.empty();
         }
         try {

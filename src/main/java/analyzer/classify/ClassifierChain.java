@@ -10,7 +10,7 @@ public class ClassifierChain {
     private final List<RecordClassifier> classifiers;
 
     public ClassifierChain(List<RecordClassifier> classifiers) {
-        this.classifiers = List.copyOf(classifiers);
+        this.classifiers = classifiers;
     }
 
     public Optional<Record> classify(Map<String, String> fields) {

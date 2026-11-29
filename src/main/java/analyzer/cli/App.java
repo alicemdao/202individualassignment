@@ -22,6 +22,8 @@ import java.util.Map;
 
 public class App {
 
+    private static final String USAGE = "Usage: java -jar analyzer.jar --file <filename.txt> [--outdir <directory>]";
+
     public static void main(String[] args) {
         System.exit(run(args, System.err));
     }
@@ -29,15 +31,24 @@ public class App {
     public static int run(String[] args, PrintStream err) {
         String file = null;
         String outDir = ".";
-        for (int i = 0; i + 1 < args.length; i += 2) {
-            if (args[i].equals("--file")) {
+        for (int i = 0; i < args.length; i += 2) {
+            String option = args[i];
+            if (!option.equals("--file") && !option.equals("--outdir")) {
+                err.println("Error: unknown option " + option + ". " + USAGE);
+                return 1;
+            }
+            if (i + 1 >= args.length) {
+                err.println("Error: missing value for " + option + ". " + USAGE);
+                return 1;
+            }
+            if (option.equals("--file")) {
                 file = args[i + 1];
-            } else if (args[i].equals("--outdir")) {
+            } else {
                 outDir = args[i + 1];
             }
         }
         if (file == null) {
-            err.println("Error: --file is required. Usage: java -jar analyzer.jar --file <filename.txt> [--outdir <directory>]");
+            err.println("Error: --file is required. " + USAGE);
             return 1;
         }
         Path input = Path.of(file);

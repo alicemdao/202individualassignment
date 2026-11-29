@@ -23,7 +23,10 @@ class ClassifierTest {
 
     @Test
     void rejectsNonNumericReading() {
-        assertTrue(new SensorClassifier().classify(Map.of("sensor", "temp", "reading", "abc")).isEmpty());
+        SensorClassifier classifier = new SensorClassifier();
+        assertTrue(classifier.classify(Map.of("sensor", "temp", "reading", "abc")).isEmpty());
+        assertTrue(classifier.classify(Map.of("sensor", "temp", "reading", "5d")).isEmpty());
+        assertTrue(classifier.classify(Map.of("sensor", "temp", "reading", "NaN")).isEmpty());
     }
 
     @Test
